@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>&#128994; Getting Started | BOOSEApp </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="&#128994; Getting Started | BOOSEApp ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/ASE2025repos/ase-boose-assignment-abishekhsah1/blob/main/BOOSEapp/BOOSEapp/docs/getting-started.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="BOOSEApp">
+            BOOSEApp
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="-getting-started">🟢 Getting Started</h1>
+
+<p>This guide shows how to <strong>build, run, and use</strong> the BOOSE WinForms interpreter included in this repository.</p>
+<hr>
+<h2 id="-requirements">✔️ Requirements</h2>
+<p>You need:</p>
+<ul>
+<li><strong>Windows</strong></li>
+<li><strong>Visual Studio 2022</strong>
+<ul>
+<li>Workload: <strong>.NET Desktop Development</strong></li>
+</ul>
+</li>
+<li><strong>.NET 8 SDK</strong> (because the project targets <code>net8.0-windows</code>)</li>
+<li><strong>DocFX</strong> (only if you want to build the documentation site)</li>
+</ul>
+<hr>
+<h2 id="-open-the-solution">📦 Open the Solution</h2>
+<ol>
+<li>Open Visual Studio 2022</li>
+<li>Go to <strong>File → Open → Project/Solution</strong></li>
+<li>Open:</li>
+</ol>
+<p><code>BOOSEapp/BOOSEapp/BOOSEapp.sln</code></p>
+<hr>
+<h2 id="-run-the-application">▶️ Run the Application</h2>
+<ol>
+<li>In <strong>Solution Explorer</strong>, right-click <strong>BOOSEapp</strong></li>
+<li>Click <strong>Set as Startup Project</strong></li>
+<li>Press <strong>F5</strong> (or click <strong>Start</strong>)</li>
+</ol>
+<p>The app launches <strong>Form1</strong> and you should see:</p>
+<ul>
+<li>A <strong>drawing canvas</strong> (panel)</li>
+<li>A <strong>multi-line program editor</strong></li>
+<li>A <strong>single-line command input</strong></li>
+<li>A <strong>debug/output box</strong></li>
+<li>Menu items (New/Clear, Save, Load, Check Syntax, Exit)</li>
+</ul>
+<p>✅ <strong>Important:</strong> The app allows <strong>either</strong>:</p>
+<ul>
+<li>Multi-line program execution <strong>OR</strong></li>
+<li>Single-line command execution<br>
+…but <strong>not both at the same time</strong>.</li>
+</ul>
+<hr>
+<h2 id="-writing-boose-code">🧠 Writing BOOSE Code</h2>
+<h3 id="comments-supported">Comments supported</h3>
+<p>These lines are ignored by validation:</p>
+<ul>
+<li><code>// comment</code></li>
+<li><code># comment</code></li>
+<li><code>* comment</code></li>
+</ul>
+<hr>
+<h2 id="-supported-commands-in-this-project">✅ Supported Commands (in this project)</h2>
+<p>Your command factory (<code>MyCommandFactory</code>) maps these keywords to your implementations:</p>
+<h3 id="drawing--movement">Drawing &amp; Movement</h3>
+<ul>
+<li><p><code>moveto x,y</code><br>
+Moves the drawing cursor (no drawing)</p>
+</li>
+<li><p><code>drawto x,y</code><br>
+Draws a line from current cursor to the new point</p>
+</li>
+<li><p><code>circle r</code><br>
+Draws a circle with radius <code>r</code></p>
+</li>
+<li><p><code>rect w,h</code><br>
+Draws a rectangle with width <code>w</code> and height <code>h</code></p>
+</li>
+<li><p><code>pen r,g,b</code><br>
+Sets pen colour using RGB values (0–255)</p>
+</li>
+<li><p><code>write expressionOrText</code><br>
+Writes evaluated output as text on the canvas<br>
+Example: <code>write &quot;Hello&quot;</code> or <code>write x</code></p>
+</li>
+</ul>
+<blockquote>
+<p>Numbers can be literals or variables/expressions (because the commands evaluate parameters using your evaluator).</p>
+</blockquote>
+<hr>
+<h3 id="variables">Variables</h3>
+<ul>
+<li><p><code>int name</code></p>
+</li>
+<li><p><code>int name = expression</code></p>
+</li>
+<li><p><code>real name</code></p>
+</li>
+<li><p><code>real name = expression</code></p>
+</li>
+<li><p><code>boolean name</code></p>
+</li>
+<li><p><code>boolean name = true/false</code></p>
+</li>
+</ul>
+<p>Examples:</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/ASE2025repos/ase-boose-assignment-abishekhsah1/blob/main/BOOSEapp/BOOSEapp/docs/getting-started.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

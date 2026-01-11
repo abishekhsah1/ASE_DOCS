@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Introduction | BOOSEApp </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Introduction | BOOSEApp ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/ASE2025repos/ase-boose-assignment-abishekhsah1/blob/main/BOOSEapp/BOOSEapp/docs/introduction.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="BOOSEApp">
+            BOOSEApp
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="introduction">Introduction</h1>
+
+<p>The <strong>BOOSE Application</strong> is a <strong>WinForms-based interpreter</strong> for the BOOSE language.
+It allows users to write BOOSE code and instantly see visual output on a canvas.</p>
+<p>This documentation explains the system from both a <strong>user</strong> and <strong>developer</strong> perspective.</p>
+<hr>
+<h2 id="what-the-application-does">What the Application Does</h2>
+<p>The BOOSE interpreter can:</p>
+<ul>
+<li>Execute BOOSE programs (single-line or multi-line)</li>
+<li>Render graphics (lines, circles, rectangles)</li>
+<li>Support variables (int, real, boolean)</li>
+<li>Support arrays using <code>poke</code> and <code>peek</code></li>
+<li>Support structured control flow:
+<ul>
+<li><code>if / else / end if</code></li>
+<li><code>while / end while</code></li>
+<li><code>for / end for</code></li>
+</ul>
+</li>
+<li>Save and load code + output + canvas image using Base64</li>
+</ul>
+<hr>
+<h2 id="main-components-project-architecture">Main Components (Project Architecture)</h2>
+<h3 id="1-boosedll-external-library">1) BOOSE.dll (External Library)</h3>
+<p>This project references the provided <strong>BOOSE.dll</strong> library, which supplies core BOOSE features such as:</p>
+<ul>
+<li><code>StoredProgram</code></li>
+<li><code>Parser</code></li>
+<li>Base command abstractions</li>
+<li>Common exceptions (including restrictions)</li>
+</ul>
+<p>Your application builds on top of this library and overrides/extends key behaviour.</p>
+<hr>
+<h3 id="2-form1-winforms-ui">2) Form1 (WinForms UI)</h3>
+<p><code>Form1</code> is the main user interface. It is responsible for:</p>
+<ul>
+<li>Reading code from either:
+<ul>
+<li>Multi-line editor <strong>OR</strong></li>
+<li>Single-line input</li>
+</ul>
+</li>
+<li>Validating commands before execution (basic token validation)</li>
+<li>Creating the runtime objects:
+<ul>
+<li><code>MyCanvas</code></li>
+<li><code>StoredProgram</code></li>
+<li><code>Parser</code></li>
+</ul>
+</li>
+<li>Displaying output in the debug window</li>
+<li>Handling menu actions:
+<ul>
+<li>New/Clear</li>
+<li>Save/Load (<code>.boose</code>)</li>
+<li>Check Syntax</li>
+</ul>
+</li>
+</ul>
+<p>? It also resets BOOSE restriction counters before runs, so repeated executions don�t hit static limits.</p>
+<hr>
+<h3 id="3-mycanvas-drawing-surface">3) MyCanvas (Drawing Surface)</h3>
+<p><code>MyCanvas</code> is your canvas implementation connected to the WinForms panel.</p>
+<p>It provides drawing operations used by commands, including:</p>
+<ul>
+<li>Move cursor</li>
+<li>Draw lines</li>
+<li>Draw circle and rectangle</li>
+<li>Render text</li>
+<li>Clear canvas</li>
+<li>Export/import the canvas bitmap as <strong>Base64</strong></li>
+</ul>
+<p>This is what makes BOOSE commands produce visible graphics.</p>
+<hr>
+<h3 id="4-mycommandfactory-command-routing">4) MyCommandFactory (Command Routing)</h3>
+<p><code>MyCommandFactory</code> is the bridge between typed BOOSE code and the correct command classes.</p>
+<p>It:</p>
+<ul>
+<li>Normalizes the command keyword (including trimming hidden BOM characters)</li>
+<li>Maps keywords to your custom commands such as:
+<ul>
+<li><code>moveto</code>, <code>drawto</code>, <code>circle</code>, <code>rect</code>, <code>pen</code>, <code>write</code></li>
+<li><code>int</code>, <code>real</code>, <code>boolean</code>, <code>array</code></li>
+<li><code>if</code>, <code>else</code>, <code>while</code>, <code>for</code>, <code>end</code></li>
+<li><code>peek</code>, <code>poke</code></li>
+</ul>
+</li>
+<li>Falls back to the base BOOSE factory if a command is not overridden</li>
+</ul>
+<p>This design keeps the interpreter modular and easy to extend.</p>
+<hr>
+<h2 id="-execution-flow-how-code-runs">?? Execution Flow (How Code Runs)</h2>
+<p>When the user presses <strong>Run</strong>:</p>
+<ol>
+<li><strong>Form1</strong> reads the code (single OR multi-line)</li>
+<li>Code is validated (basic checks + allowed keywords)</li>
+<li>A <code>StoredProgram</code> is created using the current canvas</li>
+<li>A <code>Parser</code> parses the text using <code>MyCommandFactory</code></li>
+<li>The program executes via <code>program.Run()</code></li>
+<li>Commands update the canvas + output window</li>
+</ol>
+<p>So the interpreter is effectively:</p>
+<p><strong>UI ? Parser ? StoredProgram ? Commands ? Canvas</strong></p>
+<hr>
+<h2 id="extending-the-interpreter-developer-notes">Extending the Interpreter (Developer Notes)</h2>
+<p>To add a new BOOSE command:</p>
+<ol>
+<li>Create a new command class (e.g., <code>MyTriangle</code>)</li>
+<li>Ensure it follows the BOOSE command base type expected</li>
+<li>Add it to <code>MyCommandFactory</code>:
+<ul>
+<li><code>case &quot;triangle&quot;: return new MyTriangle(canvas);</code></li>
+</ul>
+</li>
+<li>Update the validator in <code>Form1</code> (allowed token list), if needed</li>
+<li>Add unit tests in the test project</li>
+</ol>
+<p>This keeps changes clean and prevents touching the parser itself.</p>
+<hr>
+<h2 id="project-structure-quick-map">Project Structure (Quick Map)</h2>
+<ul>
+<li><p><code>BOOSEapp/BOOSEapp/</code><br>
+Main WinForms interpreter project (Form1, MyCanvas, commands)</p>
+</li>
+<li><p><code>BOOSEapp/BOOSEapp Test/</code><br>
+MSTest unit test project</p>
+</li>
+<li><p><code>BOOSEexamplePrograms/</code><br>
+Ready-made <code>.boose</code> programs demonstrating language features</p>
+</li>
+</ul>
+<hr>
+<h2 id="-summary">? Summary</h2>
+<p>This BOOSE application combines:</p>
+<ul>
+<li>A WinForms interface (<code>Form1</code>)</li>
+<li>A graphics engine (<code>MyCanvas</code>)</li>
+<li>A command mapping layer (<code>MyCommandFactory</code>)</li>
+<li>BOOSE parsing/runtime (<code>Parser</code>, <code>StoredProgram</code> from BOOSE.dll)</li>
+</ul>
+<p>Together, they form a complete interpreter that can parse, execute, and visualize BOOSE programs.</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/ASE2025repos/ase-boose-assignment-abishekhsah1/blob/main/BOOSEapp/BOOSEapp/docs/introduction.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
